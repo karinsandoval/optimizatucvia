@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía gratis para consultores · Cómo dejar de ser invisible en LinkedIn</title>
+<meta name="description" content="La guía gratuita para consultores que quieren que LinkedIn les traiga clientes, sin convertirse en influencers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1F3A;
+    --ink-2:#13305A;
+    --paper:#F5F8FC;
+    --coral:#0A66C2;
+    --sun:#7FD1FF;
+    --mint:#FF7A59;
+    --sky:#0A66C2;
+    --orange:#FF7A59;
+    --muted:#55627A;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.08;letter-spacing:-.02em}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(14,19,48,.06)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.25rem;text-decoration:none}
+  .logo b{color:var(--orange)}
+  .nav-cta{background:var(--ink);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.92rem;transition:transform .2s}
+  .nav-cta:hover{transform:translateY(-2px)}
+
+  /* HERO */
+  .hero{position:relative;padding:70px 0 90px;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite}
+  .b1{width:420px;height:420px;background:var(--sun);top:-120px;right:-80px}
+  .b2{width:360px;height:360px;background:var(--coral);bottom:-160px;left:-120px;opacity:.35;animation-delay:-5s}
+  .b3{width:260px;height:260px;background:var(--mint);top:40%;right:30%;opacity:.25;animation-delay:-9s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.85rem;box-shadow:4px 4px 0 var(--ink);margin-bottom:22px}
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:#2DD4A7;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,167,.7)}100%{box-shadow:0 0 0 12px rgba(45,212,167,0)}}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:800;margin-bottom:20px}
+  .mark{position:relative;display:inline-block;color:var(--ink)}
+  .mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.08em;height:.38em;background:var(--sun);z-index:-1;transform-origin:left;transform:scaleX(0);animation:draw 1s .6s cubic-bezier(.7,0,.2,1) forwards;border-radius:6px}
+  @keyframes draw{to{transform:scaleX(1)}}
+  .strike{position:relative;color:var(--muted)}
+  .strike::after{content:"";position:absolute;left:0;right:0;top:55%;height:4px;background:var(--orange);transform:scaleX(0);transform-origin:left;animation:draw .6s 1.5s ease forwards;border-radius:4px}
+  .lead{font-size:1.18rem;color:var(--muted);max-width:560px;margin-bottom:30px}
+
+  /* FORM */
+  .form-card{background:#fff;border:2.5px solid var(--ink);border-radius:var(--radius);padding:26px;box-shadow:8px 8px 0 var(--ink);position:relative;max-width:520px}
+  .form-card h3{font-size:1.25rem;margin-bottom:4px}
+  .form-card p.small{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+  .field{display:block;width:100%;padding:14px 16px;border:2px solid #E3DFF0;border-radius:14px;font:inherit;font-size:1rem;margin-bottom:12px;transition:border-color .2s, box-shadow .2s;background:#FDFCFF}
+  .field:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 4px rgba(79,124,255,.15)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;border:none;cursor:pointer;background:var(--coral);color:#fff;font:700 1.08rem 'DM Sans';padding:16px 22px;border-radius:14px;transition:transform .15s, box-shadow .15s;box-shadow:0 6px 0 #064A8C;text-decoration:none}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #064A8C}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #064A8C}
+  .btn .arr{display:inline-block;transition:transform .2s}
+  .btn:hover .arr{transform:translateX(6px)}
+  .btn.dark{background:var(--ink);box-shadow:0 6px 0 #000}
+  .btn.dark:hover{box-shadow:0 8px 0 #000}
+  .note{font-size:.8rem;color:var(--muted);margin-top:10px;text-align:center}
+  .success{display:none;text-align:center;padding:10px 0}
+  .success .big{font-size:2.6rem}
+  .success h3{margin:6px 0 8px}
+  .curvy-arrow{position:absolute;left:-118px;top:20px;width:120px;animation:wiggle 2.4s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:rotate(0) translateX(0)}50%{transform:rotate(-6deg) translateX(8px)}}
+
+  /* HERO VISUAL */
+  .visual{position:relative;height:440px}
+  .phone{position:absolute;inset:0 30px;background:#fff;border:3px solid var(--ink);border-radius:36px;box-shadow:12px 12px 0 var(--ink);padding:22px 18px;overflow:hidden;transform:rotate(3deg);animation:bob 6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(2deg) translateY(-12px)}}
+  .ph-head{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+  .avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--mint))}
+  .lines span{display:block;height:9px;border-radius:6px;background:#E9E6F2;margin:6px 0}
+  .stat{border:2px solid #EEE9F7;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .stat small{color:var(--muted);font-size:.78rem;display:block}
+  .stat strong{font-family:'Bricolage Grotesque';font-size:1.5rem}
+  .up{color:#0A66C2;font-weight:700;font-size:.85rem;background:#EAF3FC;padding:3px 9px;border-radius:999px}
+  .bar{height:10px;border-radius:999px;background:#EEE9F7;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--sun));border-radius:999px;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+  .sticker{position:absolute;background:var(--sun);border:2.5px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:800;font-family:'Bricolage Grotesque';box-shadow:4px 4px 0 var(--ink);z-index:3}
+  .s1{top:-10px;left:-6px;transform:rotate(-8deg);animation:pop 3s ease-in-out infinite}
+  .s2{bottom:24px;right:-10px;background:var(--mint);transform:rotate(6deg);animation:pop 3s 1.2s ease-in-out infinite}
+  @keyframes pop{0%,100%{scale:1}50%{scale:1.08}}
+
+  /* MARQUEE */
+  .marquee{background:var(--ink);color:#fff;padding:18px 0;overflow:hidden;transform:rotate(-1.5deg);margin:10px -10px 0;border-top:3px solid var(--sun);border-bottom:3px solid var(--sun)}
+  .track{display:flex;gap:46px;white-space:nowrap;animation:scroll 32s linear infinite;width:max-content;font-family:'Bricolage Grotesque';font-weight:700;font-size:1.3rem}
+  .track span::after{content:"✦";color:var(--sun);margin-left:46px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:96px 0}
+  .eyebrow{display:inline-block;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;margin-bottom:12px}
+  .sec-title{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;margin-bottom:16px;max-width:780px}
+  .sec-lead{color:var(--muted);font-size:1.1rem;max-width:640px;margin-bottom:44px}
+
+  .pains{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pain{background:#fff;border:2.5px solid var(--ink);border-radius:var(--radius);padding:24px;box-shadow:6px 6px 0 var(--ink);transition:transform .25s, box-shadow .25s}
+  .pain:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:10px 10px 0 var(--ink)}
+  .pain .ico{font-size:2rem;margin-bottom:10px;display:inline-block}
+  .pain:hover .ico{animation:shake .5s}
+  @keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+  .pain h3{font-size:1.15rem;margin-bottom:8px}
+  .pain p{color:var(--muted);font-size:.95rem}
+  .pain:nth-child(1){background:#EAF3FC}.pain:nth-child(2){background:#FFF0EB}.pain:nth-child(3){background:#EAF3FC}.pain:nth-child(4){background:#FFF0EB}
+
+  /* CHAPTERS */
+  .dark-sec{background:var(--ink);color:#fff;border-radius:44px;margin:0 14px;position:relative;overflow:hidden}
+  .dark-sec .sec-lead{color:#B9BDD8}
+  .chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .chap{background:var(--ink-2);border:1.5px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;display:flex;gap:16px;align-items:flex-start;transition:background .25s, transform .25s, border-color .25s}
+  .chap:hover{background:#252C66;transform:translateY(-5px);border-color:var(--sun)}
+  .num{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.5rem;color:var(--ink);background:var(--sun);min-width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+  .chap:nth-child(3n+2) .num{background:#fff}
+  .chap:nth-child(3n) .num{background:var(--orange);color:#fff}
+  .chap h3{font-size:1.06rem;margin-bottom:4px}
+  .chap p{color:#B9BDD8;font-size:.9rem}
+
+  /* QUIZ */
+  .quiz-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .q-list{display:flex;flex-direction:column;gap:12px}
+  .q{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 18px;cursor:pointer;user-select:none;transition:background .2s}
+  .q.on{background:#EAF3FC}
+  .toggle{width:52px;height:30px;border-radius:999px;background:#DCD8E8;position:relative;flex-shrink:0;transition:background .25s;border:2px solid var(--ink)}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:left .25s}
+  .q.on .toggle{background:var(--coral)}
+  .q.on .toggle::after{left:25px}
+  .meter-card{background:#fff;border:2.5px solid var(--ink);border-radius:var(--radius);padding:30px;box-shadow:8px 8px 0 var(--ink);text-align:center}
+  .gauge{position:relative;width:220px;height:120px;margin:0 auto 14px}
+  .gauge svg{width:100%;height:100%}
+  .needle{transform-origin:110px 110px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+  .level{font-family:'Bricolage Grotesque';font-size:1.7rem;font-weight:800;margin-bottom:6px}
+  .level-desc{color:var(--muted);margin-bottom:20px;min-height:52px}
+
+  /* GIFT */
+  .gift{position:relative;background:linear-gradient(135deg,#0A66C2,#2F86DD);color:#fff;border-radius:44px;padding:60px 50px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;overflow:hidden;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+  .gift h2{font-size:clamp(1.9rem,3.8vw,2.8rem);margin-bottom:14px}
+  .gift p{font-size:1.1rem;opacity:.95;margin-bottom:24px}
+  .gift .btn{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--ink);width:auto}
+  .gift .btn:hover{box-shadow:0 8px 0 var(--ink)}
+  .steps{display:flex;flex-direction:column;gap:14px}
+  .step{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.5);border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-weight:700}
+  .step b{background:var(--orange);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-family:'Bricolage Grotesque'}
+  .ring{position:absolute;border:3px dashed rgba(255,255,255,.35);border-radius:50%;animation:spin 30s linear infinite}
+  .r1{width:420px;height:420px;right:-140px;top:-160px}
+  .r2{width:260px;height:260px;left:-80px;bottom:-120px;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bounce{display:inline-block;animation:bounceX 1.2s infinite}
+  @keyframes bounceX{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+  .tally-box{grid-column:1/-1;position:relative;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:28px;padding:26px 26px 6px;box-shadow:8px 8px 0 var(--ink)}
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+  .about-pic{aspect-ratio:1;border-radius:40px;background:linear-gradient(135deg,var(--sky),var(--mint));border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:5rem;color:#fff;position:relative;overflow:hidden}
+  .about-pic::before{content:"";position:absolute;width:140%;height:40%;background:rgba(255,255,255,.18);transform:rotate(-25deg);animation:shine 5s infinite}
+  @keyframes shine{0%{top:-60%}60%,100%{top:140%}}
+  .numbers{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
+  .numbers div{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px 20px;box-shadow:4px 4px 0 var(--ink)}
+  .numbers strong{font-family:'Bricolage Grotesque';font-size:2rem;display:block;color:var(--coral)}
+  .numbers span{font-size:.88rem;color:var(--muted)}
+
+  /* FINAL */
+  .final{text-align:center}
+  .final .form-card{margin:30px auto 0;text-align:left}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid rgba(14,19,48,.08)}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+  @media (max-width:900px){
+    .hero .wrap,.quiz-wrap,.gift,.about{grid-template-columns:1fr}
+    .visual{height:400px;max-width:360px;margin:0 auto;width:100%}
+    .pains{grid-template-columns:1fr 1fr}
+    .chapters{grid-template-columns:1fr}
+    .curvy-arrow{display:none}
+    .gift{padding:40px 26px}
+    .dark-sec{border-radius:30px;margin:0 6px}
+  }
+  @media (max-width:560px){.pains{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.mark::after,.strike::after{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="https://www.optimizatucvia.com">OptimizaTuCV<b>.IA</b></a>
+    <a class="nav-cta" href="#guia">Quiero la guía →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="guia">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span> Guía gratuita para consultores</span>
+      <h1>Cómo dejar de ser <span class="mark">invisible</span> en LinkedIn… sin convertirte en <span class="strike">influencer</span></h1>
+      <p class="lead">Lo que tus futuros clientes buscan en tu perfil antes de escribirte… y por qué hoy no lo encuentran.</p>
+
+      <div class="form-card">
+        <svg class="curvy-arrow" viewBox="0 0 120 80" fill="none" aria-hidden="true"><path d="M6 10 C 40 0, 70 60, 108 52" stroke="#FF7A59" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/><path d="M96 40 L110 52 L94 62" stroke="#FF7A59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <form class="lead-form" data-form>
+          <h3>Recíbela gratis en tu correo</h3>
+          <p class="small">12 capítulos prácticos, plantillas y una autoevaluación con puntaje.</p>
+          <input class="field" type="text" name="nombre" placeholder="Tu nombre" required>
+          <input class="field" type="email" name="email" placeholder="Tu correo" required>
+          <button class="btn" type="submit">Quiero la guía gratis <span class="arr">→</span></button>
+          <p class="note">Sin spam. Puedes darte de baja cuando quieras.</p>
+        </form>
+        <div class="success" data-success>
+          <div class="big">🎉</div>
+          <h3>¡Listo! Revisa tu correo</h3>
+          <p class="small">Tu guía va en camino. Y mientras tanto… ¿quieres tu primera publicación hecha a tu medida?</p>
+          <a class="btn dark quiz-link" href="#cuestionario">Sí, quiero mi publicación <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="true">
+      <div class="sticker s1">+ visitas al perfil 👀</div>
+      <div class="phone">
+        <div class="ph-head"><div class="avatar"></div><div class="lines" style="flex:1"><span style="width:70%"></span><span style="width:45%"></span></div></div>
+        <div class="stat"><div><small>Visitas al perfil</small><strong data-count="148">0</strong></div><span class="up">▲ 212%</span></div>
+        <div class="stat"><div><small>Apariciones en búsquedas</small><strong data-count="96">0</strong></div><span class="up">▲ 87%</span></div>
+        <div class="stat" style="display:block"><small>Conversaciones con clientes</small><div class="bar"><i data-bar="78"></i></div></div>
+        <div class="stat" style="display:block"><small>Perfil completo</small><div class="bar"><i data-bar="92"></i></div></div>
+      </div>
+      <div class="sticker s2">Nuevo mensaje 💬</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>¿Publicas y no pasa nada?</span><span>¿Tu titular solo dice tu cargo?</span><span>¿Tus clientes no te encuentran?</span><span>¿Te cuesta hablar de tus logros?</span><span>¿No tienes tiempo para LinkedIn?</span>
+    <span>¿Publicas y no pasa nada?</span><span>¿Tu titular solo dice tu cargo?</span><span>¿Tus clientes no te encuentran?</span><span>¿Te cuesta hablar de tus logros?</span><span>¿No tienes tiempo para LinkedIn?</span>
+  </div>
+</div>
+
+<!-- PAINS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow reveal">Si eres consultor…</span>
+    <h2 class="sec-title reveal">Tienes la experiencia. El problema es que en LinkedIn casi nadie lo sabe</h2>
+    <p class="sec-lead reveal">Cuando LinkedIn no trae clientes, casi siempre pasa por una de estas razones.</p>
+    <div class="pains">
+      <div class="pain reveal"><span class="ico">🔍</span><h3>No te encuentran</h3><p>Tu perfil no tiene las palabras con las que tus clientes buscan.</p></div>
+      <div class="pain reveal d1"><span class="ico">🤔</span><h3>No entienden qué haces</h3><p>Tu titular dice tu cargo, y no qué problema resuelves ni para quién.</p></div>
+      <div class="pain reveal d2"><span class="ico">🛡️</span><h3>No confían todavía</h3><p>No hay casos ni resultados que demuestren lo que sabes hacer.</p></div>
+      <div class="pain reveal d3"><span class="ico">🚪</span><h3>No saben cómo avanzar</h3><p>Nada en tu perfil los invita a conversar contigo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section class="dark-sec">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:var(--sun)">Lo que vas a encontrar</span>
+    <h2 class="sec-title reveal">12 capítulos para que tu LinkedIn empiece a trabajar para ti</h2>
+    <p class="sec-lead reveal">Directo, práctico y pensado para consultores que no tienen tiempo que perder.</p>
+    <div class="chapters">
+      <div class="chap reveal"><span class="num">01</span><div><h3>Por qué LinkedIn no te trae clientes</h3><p>La diferencia entre tener perfil y generar oportunidades.</p></div></div>
+      <div class="chap reveal d1"><span class="num">02</span><div><h3>El SEO de LinkedIn</h3><p>Cómo te encuentra un cliente y dónde van tus palabras clave.</p></div></div>
+      <div class="chap reveal d2"><span class="num">03</span><div><h3>El perfil que vende</h3><p>Fórmula de titular, Acerca de en 4 partes y más.</p></div></div>
+      <div class="chap reveal"><span class="num">04</span><div><h3>Qué publicar</h3><p>Los 4 tipos de publicación que mejor funcionan para consultores.</p></div></div>
+      <div class="chap reveal d1"><span class="num">05</span><div><h3>10 frases para empezar</h3><p>Ganchos listos para adaptar a tu área.</p></div></div>
+      <div class="chap reveal d2"><span class="num">06</span><div><h3>5 estructuras que funcionan</h3><p>Plantillas con ejemplos reales.</p></div></div>
+      <div class="chap reveal"><span class="num">07</span><div><h3>IA sin sonar a IA</h3><p>Qué delegarle, qué no, y un prompt base.</p></div></div>
+      <div class="chap reveal d1"><span class="num">08</span><div><h3>Tus estadísticas</h3><p>Por qué más alcance no significa más clientes.</p></div></div>
+      <div class="chap reveal d2"><span class="num">09</span><div><h3>De la publicación a la conversación</h3><p>Cómo pasar del contenido a los mensajes, sin vender en frío.</p></div></div>
+      <div class="chap reveal"><span class="num">10</span><div><h3>Los 7 errores más comunes</h3><p>Y cómo corregirlos esta misma semana.</p></div></div>
+      <div class="chap reveal d1"><span class="num">11</span><div><h3>Autoevaluación con puntaje</h3><p>Descubre en qué nivel está tu LinkedIn hoy.</p></div></div>
+      <div class="chap reveal d2"><span class="num">12</span><div><h3>Un regalo al final</h3><p>Tu primera publicación, hecha a tu medida.</p></div></div>
+    </div>
+    <div style="text-align:center;margin-top:44px" class="reveal"><a class="btn" href="#guia" style="width:auto">Quiero la guía gratis <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section>
+  <div class="wrap quiz-wrap">
+    <div>
+      <span class="eyebrow reveal">Haz la prueba rápida</span>
+      <h2 class="sec-title reveal">¿En qué punto está tu LinkedIn?</h2>
+      <p class="sec-lead reveal" style="margin-bottom:24px">Marca lo que ya tienes. La versión completa, con 10 preguntas, está en la guía.</p>
+      <div class="q-list">
+        <div class="q reveal" data-q><span>Mi titular dice qué problema resuelvo y para quién</span><span class="toggle"></span></div>
+        <div class="q reveal d1" data-q><span>Mi perfil muestra al menos un caso o resultado concreto</span><span class="toggle"></span></div>
+        <div class="q reveal d2" data-q><span>Publiqué al menos 4 veces en el último mes</span><span class="toggle"></span></div>
+        <div class="q reveal" data-q><span>Quienes me ven son de mi público objetivo</span><span class="toggle"></span></div>
+        <div class="q reveal d1" data-q><span>Este año, al menos un cliente llegó por LinkedIn</span><span class="toggle"></span></div>
+      </div>
+    </div>
+    <div class="meter-card reveal">
+      <div class="gauge">
+        <svg viewBox="0 0 220 120" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#FF5A36"/><stop offset=".5" stop-color="#FFC83D"/><stop offset="1" stop-color="#2DD4A7"/></linearGradient></defs>
+          <path d="M20 110 A90 90 0 0 1 200 110" stroke="url(#g)" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <g class="needle" id="needle" style="transform:rotate(-90deg)"><line x1="110" y1="110" x2="110" y2="34" stroke="#0E1330" stroke-width="5" stroke-linecap="round"/></g>
+          <circle cx="110" cy="110" r="10" fill="#0E1330"/>
+        </svg>
+      </div>
+      <div class="level" id="level">Invisible</div>
+      <p class="level-desc" id="levelDesc">Tus clientes no te encuentran, o si te encuentran no entienden qué haces.</p>
+      <a class="btn" href="#guia">Quiero subir de nivel <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section style="padding-top:20px" id="cuestionario">
+  <div class="wrap">
+    <div class="gift reveal">
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div style="position:relative">
+        <span class="eyebrow" style="color:#fff;opacity:.9">🎁 Regalo extra</span>
+        <h2>Tu primera publicación de LinkedIn, hecha a tu medida</h2>
+        <p>Responde 6 preguntas sobre tu trabajo y te envío una publicación escrita especialmente para ti, lista para copiar y publicar, con una idea de imagen o video para acompañarla.</p>
+        <p style="font-weight:700;margin-bottom:0">Respóndelo aquí mismo <span class="bounce">↓</span></p>
+      </div>
+      <div class="steps" style="position:relative">
+        <div class="step"><b>1</b>Respondes 6 preguntas (menos de 5 minutos)</div>
+        <div class="step"><b>2</b>Preparo tu publicación personalizada</div>
+        <div class="step"><b>3</b>Te llega a tu correo, lista para publicar</div>
+      </div>
+      <div class="tally-box">
+        <iframe data-tally-src="https://tally.so/embed/4arrDb?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&utm_source=landing_guia" loading="lazy" width="100%" height="620" frameborder="0" marginheight="0" marginwidth="0" title="Tu publicación de LinkedIn, hecha a tu medida"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap about">
+        <div style="grid-column:1/-1;max-width:760px">
+      <span class="eyebrow reveal">Quién está detrás</span>
+      <h2 class="sec-title reveal">Hola, soy Karin</h2>
+      <p class="reveal" style="font-size:1.08rem;color:var(--muted);margin-bottom:14px">Antes de dedicarme a esto fui fonoaudióloga. De esa época me quedó algo que uso todos los días… entender cómo se comunican las personas y qué palabras hacen que alguien se detenga a escuchar.</p>
+      <p class="reveal" style="font-size:1.08rem;color:var(--muted)">Hoy ayudo a profesionales y consultores a mostrar su trabajo con claridad en LinkedIn, para que las oportunidades lleguen a ellos.</p>
+      <div class="numbers reveal">
+        <div><strong data-count="1000" data-prefix="+">0</strong><span>profesionales acompañados</span></div>
+        <div><strong>2023</strong><span>trabajando en CV y LinkedIn</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="sec-title reveal" style="margin:0 auto 10px">Tu experiencia merece que la vean</h2>
+    <p class="sec-lead reveal" style="margin:0 auto">Descarga la guía y empieza hoy a hacer que LinkedIn trabaje para ti.</p>
+    <div class="form-card reveal">
+      <form class="lead-form" data-form>
+        <h3>Recíbela gratis en tu correo</h3>
+        <p class="small">Te llega en minutos.</p>
+        <input class="field" type="text" name="nombre" placeholder="Tu nombre" required>
+        <input class="field" type="email" name="email" placeholder="Tu correo" required>
+        <button class="btn" type="submit">Quiero la guía gratis <span class="arr">→</span></button>
+        <p class="note">Sin spam. Puedes darte de baja cuando quieras.</p>
+      </form>
+      <div class="success" data-success>
+        <div class="big">🎉</div>
+        <h3>¡Listo! Revisa tu correo</h3>
+        <p class="small">Tu guía va en camino. Y mientras tanto… ¿quieres tu primera publicación hecha a tu medida?</p>
+        <a class="btn dark quiz-link" href="#cuestionario">Sí, quiero mi publicación <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 OptimizaTuCV.IA · Karin · <a href="mailto:contacto@optimizatucvia.com">contacto@optimizatucvia.com</a></footer>
+
+<script>
+  // ====== CONFIGURACIÓN ======
+  // Enlace del cuestionario de Tally (publicación personalizada)
+  const QUIZ_URL = '#cuestionario';
+  // Webhook de Make que recibe el nombre y el correo (se completa al armar el escenario)
+  const WEBHOOK_URL = 'https://hook.us2.make.com/e1fsnx5o949ptpndhdcfr75sgvtuklwj';
+  // ===========================
+
+  document.querySelectorAll('.quiz-link').forEach(a => a.href = QUIZ_URL);
+
+  // Formularios
+  document.querySelectorAll('[data-form]').forEach(form => {
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      btn.disabled = true; btn.innerHTML = 'Enviando…';
+      const data = Object.fromEntries(new FormData(form));
+      data.origen = 'landing_guia_consultores';
+      data.fecha = new Date().toISOString();
+      try {
+        if (WEBHOOK_URL) {
+          await fetch(WEBHOOK_URL, {method:'POST', mode:'no-cors', body:new URLSearchParams(data)});
+        } else {
+          console.warn('Falta configurar WEBHOOK_URL');
+        }
+      } catch (err) { console.error(err); }
+      form.style.display = 'none';
+      form.parentElement.querySelector('[data-success]').style.display = 'block';
+    });
+  });
+
+  // Aparición al hacer scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Contadores y barras
+  function countUp(el){
+    const target = +el.dataset.count, prefix = el.dataset.prefix || '';
+    const t0 = performance.now(), dur = 1600;
+    (function step(t){
+      const p = Math.min((t - t0) / dur, 1), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = prefix + v.toLocaleString('es-CL');
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const io2 = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      if (el.dataset.count) countUp(el);
+      if (el.dataset.bar) el.style.width = el.dataset.bar + '%';
+      io2.unobserve(el);
+    });
+  }, {threshold:.4});
+  document.querySelectorAll('[data-count],[data-bar]').forEach(el => io2.observe(el));
+
+  // Mini autoevaluación
+  const levels = [
+    {max:1, name:'Invisible', desc:'Tus clientes no te encuentran, o si te encuentran no entienden qué haces.'},
+    {max:3, name:'Presente, pero sin vender', desc:'Tienes una base, pero tu perfil todavía no convierte visitas en conversaciones.'},
+    {max:5, name:'Listo para atraer clientes', desc:'Vas muy bien. Lo que sigue es sostenerlo y afinar la estrategia con tus números.'}
+  ];
+  const qs = document.querySelectorAll('[data-q]');
+  function updateGauge(){
+    const score = document.querySelectorAll('[data-q].on').length;
+    document.getElementById('needle').style.transform = `rotate(${-90 + score * 36}deg)`;
+    const lv = levels.find(l => score <= l.max);
+    document.getElementById('level').textContent = lv.name;
+    document.getElementById('levelDesc').textContent = lv.desc;
+  }
+  qs.forEach(q => q.addEventListener('click', () => { q.classList.toggle('on'); updateGauge(); }));
+</script>
+<script async src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script>
+<script>document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(e=>{if(!window.Tally)e.src=e.dataset.tallySrc;});</script>
+</body>
+</html>
